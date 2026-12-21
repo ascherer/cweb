@@ -2,7 +2,7 @@
 % This program by Silvio Levy and Donald E. Knuth
 % is based on a program by Knuth.
 % It is distributed WITHOUT ANY WARRANTY, express or implied.
-% Version 4.12.2 --- July 2025
+% Version 4.12.3 --- December 2026
 
 % Copyright (C) 1987,1990,1993,2000 Silvio Levy and Donald E. Knuth
 
@@ -27,11 +27,11 @@
 \mathchardef\RA="3221 % right arrow
 \mathchardef\BA="3224 % double arrow
 
-\def\title{CTANGLE (Version 4.12.2)}
+\def\title{CTANGLE (Version 4.12.3)}
 \def\topofcontents{\null\vfill
   \centerline{\titlefont The {\ttitlefont CTANGLE} processor}
   \vskip 15pt
-  \centerline{(Version 4.12.2)}
+  \centerline{(Version 4.12.3)}
   \vfill}
 \def\botofcontents{\vfill
 \noindent
@@ -61,7 +61,7 @@ Joachim Schrod, Lee Wittenberg, and others who have contributed improvements.
 The ``banner line'' defined here should be changed whenever \.{CTANGLE}
 is modified.
 
-@d banner "This is CTANGLE (Version 4.12.2)"
+@d banner "This is CTANGLE (Version 4.12.3)"
 
 @c
 @<Include files@>@/
@@ -1187,7 +1187,7 @@ static eight_bits next_control;
 static void
 scan_repl( /* creates a replacement text */
 eight_bits t)
-{
+{ bool first_bracket=true; /* for cleaner output */
   sixteen_bits a; /* the current token */
   if (t==section_name) @<Insert the line number into |tok_mem|@>@;
   while (true) switch (a=get_next()) {
@@ -1196,7 +1196,7 @@ eight_bits t)
         that should be stored, or |continue| if |a| should be ignored,
         or |goto done| if |a| signals the end of this replacement text@>@;
       case ')': app_repl(a);
-        if (t==macro) app_repl(' ');
+        if (t==macro&&first_bracket) {app_repl(' '); first_bracket=false;}
         break;
       default: app_repl(a); /* store |a| in |tok_mem| */
     }
