@@ -1,6 +1,6 @@
 % hypertext macros for CWEB listings (in addition to cwebmac.tex)
 % Used in cwebmac.tex, pdfctwimac.tex, pdfproofmac.tex
-% Version 3.1 --- January 2025
+% Version 3.2 --- December 2026
 \ifx\ifacrohint\undefined\endinput\fi % these are not standalone macros
 
 \ifluatex % LuaTeX is almost like pdfTeX
@@ -10,6 +10,7 @@
 \protected\def\pdfoutline   {\pdfextension outline\space}
 \protected\def\pdfdest      {\pdfextension dest\space}
 \protected\def\pdfcatalog   {\pdfextension catalog}
+\protected\def\pdfinfo      {\pdfextension info}
 \edef\pdfhorigin {\pdfvariable horigin}
 \edef\pdfvorigin {\pdfvariable vorigin}
 \let\pdfpagewidth=\pagewidth
@@ -28,7 +29,7 @@
 {\catcode`\~=12 \gdef\TILDE/{~}} % ~ in a URL
 {\catcode`\_=12 \gdef\UNDER/{_}} % _ in a URL
 \def\tocpages{1} % Most programs have one-page Table-of-Contents
-\def\startpdf{\def\pagemode{/PageMode /UseOutlines}
+\def\startpdf{\def\pagemode{/PageMode /UseOutlines\space}
   \ifnum\contentspagenumber=0 \advance \pageno by -\tocpages
     \def\pagelabels{/PageLabels << /Nums [ 0 << /S/D/St \tocpages >>
       \the\pageno << /P(Contents) >> ] >>}
@@ -37,8 +38,9 @@
     \def\pagelabels{/PageLabels << /Nums [ 0 << /S/D/St \the\pageno >>
       \the\twodigits << /S/D/St \contentspagenumber >> ] >>}
   \fi
-  \ifpdflua\pdfcatalog{\pagemode\space\pagelabels}
-  \else\special{pdf: docview << \pagemode\space\pagelabels >>}\fi}
+  \ifpdflua\pdfinfo{/Title (\title)}\pdfcatalog{\pagemode\pagelabels}
+  \else\special{pdf: docinfo << /Title (\title) >>}
+    \special{pdf: docview << \pagemode\pagelabels >>}\fi}
 \ifacrohint\def\digits{\pdflink{\the\countA}\scan}
 \else\def\digits{{\the\countA}\scan}\fi
 \def\scan#1{\begingroup
